@@ -164,6 +164,8 @@ footer .script{font-size:2rem;display:block;margin-bottom:6px}
    Tambah angka JUMLAH_GAMBAR kalau punya lebih banyak gambar. */
 const JUMLAH_GAMBAR = 8;
 const TARGET = new Date('2026-12-03T00:00:00+07:00');
+// Mode intip untuk kamu: buka index.html#preview (hapus baris ini sebelum dikirim)
+const PREVIEW = location.hash === '#preview';
 
 // Galeri
 const gallery = document.getElementById('gallery');
@@ -180,7 +182,7 @@ for (let i = 1; i <= JUMLAH_GAMBAR; i++) {
 const count = document.getElementById('count');
 function tick() {
   const d = TARGET - new Date();
-  document.body.classList.toggle('locked', d > 0);
+  document.body.classList.toggle('locked', d > 0 && !PREVIEW);
   if (d <= 0) { count.innerHTML = '<div style="padding:12px 22px"><b>Hari ini hari spesialmu 🎉</b></div>'; return; }
   const s = Math.floor(d / 1000);
   const v = [[Math.floor(s / 86400), 'hari'], [Math.floor(s % 86400 / 3600), 'jam'], [Math.floor(s % 3600 / 60), 'menit'], [s % 60, 'detik']];
@@ -217,7 +219,7 @@ function showToast(t) {
 document.getElementById('confetti').addEventListener('click', e => {
   const sy = ['♥', '✿', '★', '🎀', '🌸'];
   for (let i = 0; i < 40; i++) setTimeout(() => spawn(sy[i % sy.length]), i * 40);
-  if (new Date() < TARGET) {
+  if (new Date() < TARGET && !PREVIEW) {
     const c = document.querySelector('.cake');
     c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
     showToast(ledek[n++ % ledek.length]);
