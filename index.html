@@ -1,1 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Ulang Tahun, Tiara 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff5f8; --card:#ffffff; --pink-50:#ffe4ee; --pink-200:#ffb8d1; --pink-400:#ff7aa8; --pink-600:#d63a74;
+  --ink:#5a2540; --ink-soft:#8a4f6a; --radius:24px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Fredoka',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;
+  background-image:radial-gradient(circle at 15% 10%,#ffe0ec 0,transparent 40%),radial-gradient(circle at 90% 60%,#ffd6e6 0,transparent 35%)}
+section{padding:72px 20px;max-width:980px;margin:0 auto;text-align:center;position:relative;z-index:1}
+h1,h2{font-weight:600}
+.script{font-family:'Pacifico',cursive;color:var(--pink-600)}
+.eyebrow{display:inline-block;background:var(--pink-50);color:var(--pink-600);padding:6px 16px;border-radius:999px;font-size:.9rem;font-weight:500}
 
+/* floating hearts */
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.heart{position:absolute;bottom:-40px;color:var(--pink-200);animation:rise linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.cake{width:110px;height:110px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.hero h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.15}
+.hero h1 .script{display:block;font-size:clamp(2.6rem,11vw,5.4rem);font-weight:400}
+.age{display:inline-flex;align-items:baseline;gap:8px;background:var(--pink-600);color:#fff;padding:8px 26px;border-radius:999px;font-size:1.3rem;box-shadow:0 8px 0 #a62a58}
+.age b{font-size:2.2rem}
+.count{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.count div{background:var(--card);border-radius:18px;padding:10px 14px;min-width:68px;box-shadow:0 6px 18px rgba(214,58,116,.12)}
+.count b{display:block;font-size:1.6rem;color:var(--pink-600)}
+.count span{font-size:.75rem;color:var(--ink-soft)}
+.btn{font:inherit;font-weight:500;border:0;cursor:pointer;background:var(--pink-400);color:#fff;padding:14px 30px;border-radius:999px;
+  box-shadow:0 6px 0 var(--pink-600);transition:transform .15s,box-shadow .15s;min-height:48px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--pink-600)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* letter */
+.letter{background:var(--card);border-radius:var(--radius);padding:clamp(28px,6vw,56px);box-shadow:0 20px 50px rgba(214,58,116,.14);
+  border:2px dashed var(--pink-200);text-align:left;position:relative;margin-top:28px}
+.letter h2{font-family:'Pacifico',cursive;font-weight:400;color:var(--pink-600);font-size:1.9rem;margin-bottom:18px}
+.letter p{font-family:'Playfair Display',Georgia,serif;font-size:1.12rem;color:var(--ink);margin-bottom:1.1em}
+.letter .sign{font-family:'Pacifico',cursive;color:var(--pink-600);font-size:1.3rem;margin-top:24px}
+.quote{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;color:var(--pink-600);border-left:4px solid var(--pink-200);padding-left:16px;margin:1.4em 0}
+
+/* gallery */
+.gallery{columns:2;column-gap:16px;margin-top:28px}
+@media(min-width:720px){.gallery{columns:3}}
+.shot{break-inside:avoid;margin-bottom:16px;background:#fff;padding:10px 10px 34px;border-radius:14px;box-shadow:0 10px 24px rgba(214,58,116,.16);transition:transform .25s}
+.shot:nth-child(odd){transform:rotate(-2deg)}.shot:nth-child(even){transform:rotate(2deg)}
+.shot:hover{transform:rotate(0) scale(1.03)}
+.shot img{width:100%;display:block;border-radius:8px;aspect-ratio:3/4;object-fit:cover;background:var(--pink-50)}
+.shot.empty img{display:none}
+.shot .ph{display:none;aspect-ratio:3/4;border-radius:8px;background:repeating-linear-gradient(45deg,var(--pink-50),var(--pink-50) 10px,#fff0f6 10px,#fff0f6 20px);
+  align-items:center;justify-content:center;flex-direction:column;color:var(--pink-600);font-size:.85rem;gap:4px;padding:8px}
+.shot.empty .ph{display:flex}
+
+/* wishes */
+.wishes{display:grid;gap:16px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.wish{background:var(--card);border-radius:var(--radius);padding:24px 20px;box-shadow:0 10px 26px rgba(214,58,116,.12)}
+.wish svg{width:36px;height:36px;color:var(--pink-400);margin-bottom:8px}
+.wish h3{color:var(--pink-600);font-weight:600;margin-bottom:6px}
+.wish p{color:var(--ink-soft);font-size:.98rem}
+
+body.locked #isi{display:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);background:var(--pink-600);color:#fff;padding:14px 24px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(214,58,116,.35);z-index:10;opacity:0;transition:opacity .3s,transform .3s;text-align:center;max-width:90vw;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.shake{animation:shake .5s}
+@keyframes shake{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+footer{padding:56px 20px 80px;text-align:center;color:var(--ink-soft);position:relative;z-index:1}
+footer .script{font-size:2rem;display:block;margin-bottom:6px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.heart{display:none}
+}
+</style>
+</head>
+<body class="locked">
+<div id="hearts" aria-hidden="true"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="cake" viewBox="0 0 120 120" aria-hidden="true">
+    <rect x="22" y="62" width="76" height="40" rx="12" fill="#ff7aa8"/>
+    <path d="M22 74c10 8 14-6 24 0s14-6 24 0 14-6 28 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="34" y="42" width="52" height="24" rx="10" fill="#ffb8d1"/>
+    <rect x="57" y="22" width="6" height="20" rx="3" fill="#d63a74"/>
+    <path d="M60 8c6 7 6 11 0 14-6-3-6-7 0-14z" fill="#ffd166"/>
+    <circle cx="48" cy="88" r="3" fill="#fff"/><circle cx="72" cy="90" r="3" fill="#fff"/>
+  </svg>
+  <span class="eyebrow">3 Desember 2026</span>
+  <h1>Selamat Ulang Tahun<span class="script">Tiara Fitri Anggraini</span></h1>
+  <div class="age"><b>24</b> tahun</div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <button class="btn" id="confetti">Tiup lilinnya ✨</button>
+</section>
+
+<div id="isi">
+<!-- SURAT -->
+<section id="surat">
+  <span class="eyebrow">Untuk kamu</span>
+  <article class="letter reveal">
+    <h2>Dear Tiara,</h2>
+    <p>Selamat ulang tahun yang ke-24. Aku tahu kita sudah tidak berjalan di jalan yang sama, tapi hari ini aku ingin berhenti sebentar, menoleh dengan tenang, dan mengucapkannya dari hati yang paling jujur.</p>
+    <p>Terima kasih sudah pernah menjadi bagian dari cerita hidupku. Kamu mengajariku banyak hal tanpa pernah bermaksud menggurui: tentang sabar, tentang tertawa di hari yang berat, dan tentang berani jujur pada perasaan sendiri. Sebagian dari diriku hari ini terbentuk karena pernah mengenalmu.</p>
+    <div class="quote">Tidak semua yang pergi itu kehilangan. Ada yang pergi justru supaya kita belajar mencintai dengan lebih dewasa.</div>
+    <p>Aku tidak menyesali apa yang pernah ada. Kenangan kita tidak perlu dihapus, cukup disimpan rapi di tempat yang hangat, tanpa menyakiti siapa pun. Aku bersyukur pernah ada waktu di mana kita saling memilih, dan aku juga belajar menerima bahwa ada waktu di mana kita saling melepaskan.</p>
+    <p>Di usia 24, semoga langkahmu makin ringan. Semoga kamu dikelilingi orang-orang yang menghargai hatimu, yang tahu betapa tulusnya kamu. Semoga semua mimpi yang kamu simpan diam-diam satu per satu menemukan jalannya, dan semoga kamu selalu ingat: kamu pantas bahagia, sepenuhnya, tanpa syarat.</p>
+    <p>Terima kasih untuk semuanya, dan maaf untuk yang belum sempat kuperbaiki. Apa pun yang terjadi setelah ini, doaku untukmu tetap sama: sehat, bahagia, dan selalu dicintai dengan baik.</p>
+    <p class="sign">Dengan tulus, dari seseorang yang pernah dan akan selalu mendoakanmu 🤍</p>
+  </article>
+</section>
+
+<!-- GALERI -->
+<section id="galeri">
+  <span class="eyebrow">Potongan kenangan</span>
+  <h2 class="script reveal" style="font-weight:400;font-size:2.2rem;margin-top:12px">Galeri</h2>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- DOA -->
+<section id="doa">
+  <span class="eyebrow">Harapan untuk usia 24</span>
+  <div class="wishes">
+    <div class="wish reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      <h3>Hati yang tenang</h3>
+      <p>Semoga kamu selalu punya ruang aman untuk pulang, di dalam dirimu sendiri.</p>
+    </div>
+    <div class="wish reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.8L18.2 22 12 18l-6.2 4 1.5-7.6L2 9.6 9 9z"/></svg>
+      <h3>Mimpi yang terwujud</h3>
+      <p>Semoga setiap usaha kecilmu tumbuh menjadi hal-hal besar yang membuatmu bangga.</p>
+    </div>
+    <div class="wish reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <h3>Hari yang cerah</h3>
+      <p>Semoga tawamu selalu lebih banyak daripada lelahmu, hari ini dan seterusnya.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="script">Happy Birthday, Tiara</span>
+  Semoga 24 menjadi tahun yang paling baik untukmu 🎀
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ====== PENGATURAN ======
+   Jumlah gambar: letakkan gambar1.png, gambar2.png, dst. di folder yang sama dengan index.html.
+   Tambah angka JUMLAH_GAMBAR kalau punya lebih banyak gambar. */
+const JUMLAH_GAMBAR = 8;
+const TARGET = new Date('2026-12-03T00:00:00+07:00');
+
+// Galeri
+const gallery = document.getElementById('gallery');
+for (let i = 1; i <= JUMLAH_GAMBAR; i++) {
+  const fig = document.createElement('figure');
+  fig.className = 'shot reveal';
+  fig.innerHTML = `<img src="gambar${i}.png" alt="Kenangan ${i}" loading="lazy">
+    <div class="ph"><span>🌸</span><span>gambar${i}.png</span></div>`;
+  fig.querySelector('img').addEventListener('error', () => fig.classList.add('empty'));
+  gallery.appendChild(fig);
+}
+
+// Hitung mundur
+const count = document.getElementById('count');
+function tick() {
+  const d = TARGET - new Date();
+  document.body.classList.toggle('locked', d > 0);
+  if (d <= 0) { count.innerHTML = '<div style="padding:12px 22px"><b>Hari ini hari spesialmu 🎉</b></div>'; return; }
+  const s = Math.floor(d / 1000);
+  const v = [[Math.floor(s / 86400), 'hari'], [Math.floor(s % 86400 / 3600), 'jam'], [Math.floor(s % 3600 / 60), 'menit'], [s % 60, 'detik']];
+  count.innerHTML = v.map(([n, l]) => `<div><b>${String(n).padStart(2, '0')}</b><span>${l}</span></div>`).join('');
+}
+tick(); setInterval(tick, 1000);
+
+// Hati melayang
+const hearts = document.getElementById('hearts');
+function spawn(sym = '♥') {
+  const h = document.createElement('span');
+  h.className = 'heart'; h.textContent = sym;
+  h.style.left = Math.random() * 100 + '%';
+  h.style.fontSize = 14 + Math.random() * 22 + 'px';
+  h.style.animationDuration = 8 + Math.random() * 8 + 's';
+  hearts.appendChild(h); setTimeout(() => h.remove(), 16000);
+}
+setInterval(spawn, 1400);
+
+// Tiup lilin
+const toast = document.getElementById('toast');
+const ledek = [
+  'Eits, belum waktunya yaa 😜🙈',
+  'Sabar dong, belum jam 00.00 😝⏳',
+  'Kepo banget sih 🤭 tunggu tanggal 3 yaa 🎀',
+  'Belum boleh intip, nanti spoiler 😆🙅‍♀️',
+  'Tiup lilinnya doang dulu, pesannya nanti 😛🎂'
+];
+let n = 0, tmr;
+function showToast(t) {
+  toast.textContent = t; toast.classList.add('show');
+  clearTimeout(tmr); tmr = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+document.getElementById('confetti').addEventListener('click', e => {
+  const sy = ['♥', '✿', '★', '🎀', '🌸'];
+  for (let i = 0; i < 40; i++) setTimeout(() => spawn(sy[i % sy.length]), i * 40);
+  if (new Date() < TARGET) {
+    const c = document.querySelector('.cake');
+    c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+    showToast(ledek[n++ % ledek.length]);
+  } else {
+    document.getElementById('surat').scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+// Muncul saat scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
